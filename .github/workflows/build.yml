@@ -44,6 +44,17 @@ jobs:
       image: debian:forky
 
     steps:
+      - name: Install git
+        shell: bash
+        run: |
+          apt-get update
+          apt-get install --no-install-recommends --yes git ca-certificates
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
