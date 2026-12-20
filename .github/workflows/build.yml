@@ -12,7 +12,6 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  SCCACHE_GHA_ENABLED: "true"
   KYTY_BUILD_ORIGIN: ${{ github.repository != 'KytyPS5/KytyPS5' && 'Fork' || github.event_name == 'push' && 'Official' || 'Source' }}
   KYTY_BUILD_REPOSITORY: ${{ github.repository }}
 
@@ -41,6 +40,8 @@ jobs:
     name: Build KytyPS5 (Linux)
     needs: metadata
     runs-on: ubuntu-24.04
+    container:
+      image: debian:forky
 
     steps:
       - name: Checkout repository
@@ -51,8 +52,8 @@ jobs:
       - name: Install build dependencies
         shell: bash
         run: |
-          sudo apt-get update
-          sudo apt-get install --no-install-recommends --yes \
+          apt-get update
+          apt-get install --no-install-recommends --yes \
             clang \
             glslang-tools \
             libasound2-dev \
@@ -72,7 +73,8 @@ jobs:
             libxtst-dev \
             lld \
             pkg-config \
-            wayland-protocols
+            wayland-protocols \
+            binutils ca-certificates cmake curl file git libdbus-1-3 libglib2.0-0 ninja-build p7zip-full python3
 
       - name: Install Qt 6.10.3
         uses: jurplel/install-qt-action@v4
@@ -82,9 +84,6 @@ jobs:
           target: desktop
           arch: linux_gcc_64
           cache: true
-
-      - name: Setup sccache
-        uses: mozilla-actions/sccache-action@v0.0.11
 
       - name: Verify toolchain
         shell: bash
@@ -110,8 +109,6 @@ jobs:
             -DKYTY_RELEASE_TAG="${{ needs.metadata.outputs.release_tag }}" \
             -DCMAKE_C_COMPILER=clang \
             -DCMAKE_CXX_COMPILER=clang++ \
-            -DCMAKE_C_COMPILER_LAUNCHER=sccache \
-            -DCMAKE_CXX_COMPILER_LAUNCHER=sccache \
             -DCMAKE_PREFIX_PATH="$Qt6_DIR" 2>&1 | tee _Build/configure.log
           exit "${PIPESTATUS[0]}"
 
@@ -236,7 +233,7 @@ jobs:
     name: Release KytyPS5-Native
     if: >-
       github.event_name == 'push' &&
-      github.repository == 'superkeka/KytyPS5-Native' &&
+      github.repository == 'Slickis/KytyPS5-Native' &&
       needs.linux.result == 'success' &&
       needs.decky.result == 'success'
     needs: [metadata, linux, decky]
