@@ -113,7 +113,7 @@ jobs:
             libxcb-render0 \
             libxcb-shape0 \
             libxcb-util1 \
-            libxcb-xinerama0 \ 
+            libxcb-xinerama0 \
             libxcb-xkb1
             
       - name: Install Qt 6.10.3
