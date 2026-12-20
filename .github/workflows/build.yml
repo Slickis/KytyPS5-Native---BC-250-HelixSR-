@@ -104,7 +104,17 @@ jobs:
             python3 \
             wayland-protocols \
             zlib1g-dev \
-            llvm 
+            llvm \
+            libxcb-cursor0 \
+            libxcb-icccm4 \
+            libxcb-image0 \
+            libxcb-keysyms1 \
+            libxcb-render-util0 \
+            libxcb-render0 \
+            libxcb-shape0 \
+            libxcb-util1 \
+            libxcb-xinerama0 \ 
+            libxcb-xkb1
             
       - name: Install Qt 6.10.3
         shell: bash
