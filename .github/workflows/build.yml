@@ -104,10 +104,8 @@ jobs:
             python3 \
             wayland-protocols \
             zlib1g-dev \
-            llvm \
-            llvm-ar \
-            llvm-ranlib 
-
+            llvm 
+            
       - name: Install Qt 6.10.3
         shell: bash
         run: |
